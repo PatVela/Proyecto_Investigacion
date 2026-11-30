@@ -1,6 +1,6 @@
 # Reproducibilidad del sistema del artículo
 
-> **Estado: propuesta sin publicar (R11, 19 de noviembre de 2026).** Este documento reúne lo que se comprobó y lo que no. En R11 se **ejecutó** la inferencia del sistema publicado y las pruebas del repositorio en un clon limpio (sección 3b); **no se volvió a entrenar**, de modo que sigue sin afirmarse que ejecutar este repositorio reproduzca las cifras del artículo: esa afirmación exigiría reentrenar y reevaluar (nivel 4 completo, abajo).
+> **Versión.** La versión exacta del código que corresponde al artículo es el commit de `main` que identifica su declaración de disponibilidad de datos y código; este documento no fija un hash propio. Reúne lo que se comprobó y lo que no: se **ejecutó** la inferencia del sistema publicado y las pruebas del repositorio en un clon limpio (sección 3b); **no se volvió a entrenar**, de modo que sigue sin afirmarse que ejecutar este repositorio reproduzca las cifras del artículo: esa afirmación exigiría reentrenar y reevaluar (nivel 4 completo, abajo).
 
 ## 1. De qué sistema se habla
 
@@ -30,14 +30,14 @@ Las comprobaciones leen archivos y calculan SHA-256; la de tensores carga los pe
 | SHA-256 de checkpoints, configuraciones y calibraciones citados en los protocolos | 1 | coinciden los comprobables; un registro abreviado (`config_t19_v2_testb.json`) tiene el prefijo correcto y el sufijo mal transcrito. No se pudieron comprobar dos: un registro que creció después de anotar su hash (`protocolo_externo_t19_desviaciones.md`) y `data/externo/patient_groups.csv`, que no estaba |
 | Hiperparámetros del artículo (18) frente a las configuraciones de entrenamiento usadas | 0/1 | coinciden los 18 |
 | `examples/cinc2020/config.json`, `config_resnet_v2.json` y `config_regular_cnn.json` frente a las configuraciones de entrenamiento usadas | 0/1 | difieren solo en `train`, `dev`, `test` y `save_dir` |
-| Los siete ECG de `webapp/examples/` | 0/1 | pertenecen a las pruebas A y B del sistema; el registro E00014 de la Fig. 6 del artículo está en la prueba B y no es uno de los siete |
+| Los siete ECG de `webapp/examples/` | 0/1 | pertenecen a las pruebas A y B del sistema; el registro E00014 de las Figs. S2 y S3 del material suplementario del artículo está en la prueba B y no es uno de los siete |
 | `python tools/check_docs_commands.py` | (herramienta del repositorio) | 133 comandos comprobados, 0 problemas |
 
 Una **emulación estática** (análisis con `ast`, no una ejecución) de `tests/test_requirements.py` predice que la prueba de dependencias pasa con los archivos versionados en HEAD y falla en la copia local, solo porque esta tiene un archivo local no versionado que importa un paquete no declarado. Es una predicción, no un resultado de `pytest`.
 
-## 3b. Lo que se ejecutó en R11 (clon limpio del commit citado, entorno aislado)
+## 3b. Lo que se ejecutó en un clon limpio (19 de noviembre de 2026, entorno aislado)
 
-Clon limpio de `329da54` (árbol de trabajo sin cambios), Python 3.13.17, PyTorch 2.14.0 (CPU), dependencias de `requirements-dev.txt`, Windows 11, i5-10300H, 15.8 GB de RAM. Los registros de cada ejecución están en la carpeta `EVIDENCIAS_R11/06_software` del paquete de la revisión.
+Clon limpio de `329da54`, el commit de `main` en esa fecha (el paquete de inferencia de `models/` y `deploy/` no cambió en los commits posteriores), con Python 3.13.17, PyTorch 2.14.0 (CPU), dependencias de `requirements-dev.txt`, Windows 11, i5-10300H y 15.8 GB de RAM. Los registros de cada ejecución acompañan al manuscrito en su paquete de evidencias; no están en este repositorio.
 
 | Comprobación | Nivel | Resultado |
 |---|---|---|
@@ -51,12 +51,12 @@ Nota sobre las pruebas: en una primera corrida, lanzada con el modo UTF-8 de Pyt
 
 Estas comprobaciones **reejecutan la inferencia** (nivel 4 para esos registros) y verifican los datos; **no** reentrenan ni recalculan las tablas del artículo.
 
-## 3c. Lo que se comprobó en línea (R11B, solo lectura, 19 de noviembre de 2026)
+## 3c. Lo que se comprobó en línea (solo lectura, 19 de noviembre de 2026)
 
-- `main` apunta a `329da54` (`git ls-remote`) y no hay commits posteriores; un clon nuevo desde GitHub tiene el mismo árbol de archivos que el clon probado en 3b.
+- En esa fecha `main` apuntaba a `329da54` (`git ls-remote`); un clon nuevo desde GitHub tiene el mismo árbol de archivos que el clon probado en 3b.
 - La ejecución de GitHub Actions de ese commit (Ubuntu, Python 3.13.18, PyTorch 2.14.0 CPU) pasó `tools/check_docs_commands.py` (133 comandos, 0 problemas) y dio 652 pruebas aprobadas y 3 omitidas de 655. En 3b (Windows) fueron 653 aprobadas y 2 omitidas de 655: cambia qué omite cada plataforma (en Linux, las tres pruebas marcadas «solo Windows»; en 3b, las dos que necesitan Node.js).
 - La auditoría de dependencias (`pip-audit`) de ese commit no encontró vulnerabilidades conocidas en las ejecuciones del 11 y del 16 de noviembre.
-- **Etiqueta y commit.** La etiqueta `v3.1` (15 de octubre de 2026), que es la versión que nombra `CITATION.cff`, apunta a `bc4ed10`, un commit anterior cuyos pesos (`models/resnet34_v1.pt` y `models/resnet34_v2.pt`) son distintos de los de `329da54`: los SHA-256 de `deploy/manifest.json` no coinciden entre ambos. El artículo se refiere al **commit `329da54`**, no a la etiqueta `v3.1`; quien descargue `v3.1` no obtiene los pesos del artículo. Fijar una etiqueta sobre `329da54` (y, si se quiere, un número de versión nuevo) es decisión de quien publica.
+- **Etiqueta y commit.** La etiqueta `v3.1` (15 de octubre de 2026), que es la versión que nombra `CITATION.cff`, apunta a `bc4ed10`, un commit anterior cuyos pesos (`models/resnet34_v1.pt` y `models/resnet34_v2.pt`) son distintos de los de `329da54`: los SHA-256 de `deploy/manifest.json` no coinciden entre ambos. El artículo se refiere al **commit** de `main` que identifica su declaración de disponibilidad de datos y código (con los mismos pesos que `329da54`), no a la etiqueta `v3.1`; quien descargue `v3.1` no obtiene los pesos del artículo. Fijar una etiqueta sobre ese commit (y, si se quiere, un número de versión nuevo) es decisión de quien publica.
 
 ## 4. Lo que no está disponible o no se pudo verificar
 
@@ -65,7 +65,7 @@ Estas comprobaciones **reejecutan la inferencia** (nivel 4 para esos registros) 
 - Los pesos de las otras variantes y semillas (CNN, enmascaradas, ablaciones, semillas 101–109) existen en la copia local de los autores, pero no están publicados en este repositorio; tampoco las configuraciones de las variantes enmascaradas ni de las ablaciones.
 - Las predicciones por registro, los protocolos sellados, los manifiestos del reparto y los cuatro scripts que calculan las tablas y figuras del artículo (`analizar_t19.py`, `calcular_t19.py`, `hacer_figuras.py`, `enmascarada_vs_semillas.py`) están en una carpeta local de los autores que no se sube a GitHub.
 - No se recalcularon las tablas ni las figuras del artículo desde el repositorio.
-- Las versiones: el repositorio declara «Python 3.10 o superior» como mínimo, pero solo se fijan y se prueban Python 3.13 y PyTorch 2.14.0 (CUDA 13). En R11 se verificó con Python 3.13.17 y PyTorch 2.14.0 **en CPU**; no se verificó con otras versiones ni con CUDA.
+- Las versiones: el repositorio declara «Python 3.10 o superior» como mínimo, pero solo se fijan y se prueban Python 3.13 y PyTorch 2.14.0 (CUDA 13). En el clon limpio de la sección 3b se verificó con Python 3.13.17 y PyTorch 2.14.0 **en CPU**; no se verificó con otras versiones ni con CUDA.
 - No se midió la sensibilidad al hardware ni al no determinismo de CUDA, de modo que no se sabe qué diferencia se obtendría al repetir el entrenamiento.
 
 ## 5. Procedimiento registrado por los autores (no ejecutado en esta revisión)
@@ -126,6 +126,6 @@ Valores de control registrados para P3 en la prueba A (n = 4 949): F1 macro 0.75
 
 ## 6. Qué falta para poder afirmar que el repositorio reproduce el artículo
 
-1. ~~Clonar el commit vigente en un directorio limpio, instalar y ejecutar `pytest` y `check_docs_commands.py`~~ **Hecho en R11** (sección 3b): 653 pruebas aprobadas de 655, 2 omitidas; y comprobado en línea contra el CI de GitHub en R11B (sección 3c).
+1. ~~Clonar el commit vigente en un directorio limpio, instalar y ejecutar `pytest` y `check_docs_commands.py`~~ **Hecho** (sección 3b): 653 pruebas aprobadas de 655, 2 omitidas; y comprobado en línea contra el CI de GitHub (sección 3c). Cada commit posterior de `main` pasa además por el CI del repositorio.
 2. Descargar los datos, ejecutar la sección 5 y comparar con los valores de control y con las tablas del artículo, con una tolerancia fijada de antemano.
 3. Decidir si se publican las predicciones, los protocolos con hash, los manifiestos y los cuatro scripts, por ejemplo en un depósito con DOI, y enlazarlos desde aquí.

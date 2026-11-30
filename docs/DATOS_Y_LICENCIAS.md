@@ -1,6 +1,6 @@
 # Datos, procedencia, licencias y política de disponibilidad
 
-**Estado: propuesta sin publicar (R11, 2026-11-19).** Este documento no redistribuye datos: dice de dónde salen, bajo qué licencia, cómo obtenerlos y qué se publica y qué no.
+Este documento no redistribuye datos: dice de dónde salen, bajo qué licencia, cómo obtenerlos y qué se publica y qué no.
 
 ## Política de disponibilidad
 - **No se redistribuyen datos de pacientes ni señales.** Todos los datos de entrenamiento y evaluación son públicos y se descargan del sitio de origen con los scripts del repositorio.
@@ -18,9 +18,9 @@
 ## Procedencia y citas
 Los datos del Challenge se citan en el artículo (Perez Alday et al. 2020; Zheng et al.; Reyna et al.). El modelo de Ribeiro et al. se cita como Nat. Commun. 11, 1760 (2020), DOI 10.1038/s41467-020-15432-4. Los archivos descargados se verifican con el `SHA256SUMS.txt` que publica PhysioNet (el artículo y `evidencia/reparto_externo.json` registran su SHA-256).
 
-**Verificado en R11:** Chapman-Shaoxing y Ningbo (45 152 registros) se descargaron de nuevo; los **90 350 archivos** de esas carpetas coinciden con ese `SHA256SUMS.txt`, cuyo propio SHA-256 (`f29c2609…2473`) coincide con el que registraron los autores, y `python tools/verificar_challenge2021.py` termina sin errores (código 0). Una nota sobre los datos: en Ningbo, la cabecera `S23074.hea` nombra el archivo de señal `JS23074.mat` (no `S23074.mat`); ningún otro registro de Chapman-Shaoxing ni de Ningbo tiene un nombre de señal distinto del suyo, y los scripts de comparación leen el archivo que nombra la cabecera.
+**Verificado el 19 de noviembre de 2026:** Chapman-Shaoxing y Ningbo (45 152 registros) se descargaron de nuevo; los **90 350 archivos** de esas carpetas coinciden con ese `SHA256SUMS.txt`, cuyo propio SHA-256 (`f29c2609…2473`) coincide con el que registraron los autores, y `python tools/verificar_challenge2021.py` termina sin errores (código 0). Una nota sobre los datos: en Ningbo, la cabecera `S23074.hea` nombra el archivo de señal `JS23074.mat` (no `S23074.mat`); ningún otro registro de Chapman-Shaoxing ni de Ningbo tiene un nombre de señal distinto del suyo, y los scripts de comparación leen el archivo que nombra la cabecera.
 
-**No verificado:** los datos de entrenamiento del Challenge 2020 (≈ 15 GB; a la velocidad medida con PhysioNet en R11, ≈ 0.4–0.7 MB/s, serían ≈ 6 a 10 h) no se descargaron en R11.
+**No verificado:** los datos de entrenamiento del Challenge 2020 (≈ 15 GB; a la velocidad medida con PhysioNet, ≈ 0.4–0.7 MB/s, serían ≈ 6 a 10 h) no se descargaron para esa verificación.
 
 ## Licencias del código
 Este repositorio: GPL-3.0-only (`LICENSE`). El código de Ribeiro et al. (MIT) **no se copia** aquí; `examples/cinc2020/baseline_ribeiro/ribeiro_pytorch.py` es una reimplementación propia de su arquitectura que lee sus pesos publicados.
