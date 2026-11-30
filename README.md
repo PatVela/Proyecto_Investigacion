@@ -106,7 +106,7 @@ Para tener una copia local funcionando, siga estos pasos.
 
 ### Prerrequisitos
 
-* Python 3.10 o superior (mínimo declarado). **Verificado solo con Python 3.13** (en R11: 3.13.17 en un clon limpio, con 655 pruebas automáticas; ver `docs/REPRODUCIBILIDAD.md`); con 3.10 a 3.12 no se ha probado.
+* Python 3.10 o superior (mínimo declarado). **Verificado solo con Python 3.13** (3.13.17 en un clon limpio, con 655 pruebas automáticas; ver `docs/REPRODUCIBILIDAD.md`); con 3.10 a 3.12 no se ha probado.
 * ~15 GB de disco libre si va a descargar CINC2020 completo.
 * 16 GB de RAM recomendados (el pipeline precarga los HDF5 a memoria).
 * GPU NVIDIA opcional (el código corre en CPU; con CUDA instale PyTorch según `requirements-cuda.txt`).

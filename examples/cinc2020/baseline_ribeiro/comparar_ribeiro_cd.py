@@ -78,22 +78,7 @@ def a_ribeiro(v, fs):
         izq = (4096 - L) // 2; v = np.pad(v, ((0, 0), (izq, 4096 - L - izq)))
     return v.T                                                                       # (4096, 12)
 
-def rangos_auroc(y, p):
-    _, inv, cnt = np.unique(p, return_inverse=True, return_counts=True)
-    o = np.argsort(p, kind="stable"); r = np.empty(len(p)); r[o] = np.arange(1, len(p) + 1)
-    r = (np.bincount(inv, weights=r) / cnt)[inv]
-    n1 = y.sum(); n0 = len(y) - n1
-    return np.nan if n1 == 0 or n0 == 0 else (r[y == 1].sum() - n1 * (n1 + 1) / 2) / (n1 * n0)
-def ap(y, p):
-    o = np.argsort(-p, kind="stable"); ys = y[o]
-    tp = np.cumsum(ys); prec = tp / np.arange(1, len(ys) + 1)
-    return np.nan if ys.sum() == 0 else float((prec * ys).sum() / ys.sum())
-def f1(y, pred):
-    tp = int((y & pred).sum()); fp = int((~y & pred).sum()); fn = int((y & ~pred).sum())
-    return 0.0 if tp == 0 else 2 * tp / (2 * tp + fp + fn)
-def mejor_f1(y, p):
-    o = np.argsort(-p, kind="stable"); ys = y[o]; tp = np.cumsum(ys); k = np.arange(1, len(ys) + 1); fn = ys.sum() - tp
-    return float(np.max(2 * tp / (2 * tp + (k - tp) + fn)))
+from metricas import rangos_auroc, ap, f1, mejor_f1      # invariantes al orden: los puntajes empatados son un único umbral (ver metricas.py)
 
 ARR = {}
 t0 = time.time(); meta = {"modelo_md5": hashlib.md5((RIB / "extraido" / "model" / "model.hdf5").read_bytes()).hexdigest(), "pesos_sha256": sha(RIB / "extraido" / "model" / "model.hdf5"), "origenes": {}}
